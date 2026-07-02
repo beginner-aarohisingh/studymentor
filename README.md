@@ -1,4 +1,4 @@
-# AetherFlow (StudyMentor) 🚀
+# AetherFlow (StudyGuide) 🚀
 
 AetherFlow (StudyMentor) is a premium, feature-rich, single-page study productivity app designed to keep students organized, focused, and prepared. Built with native web technologies (HTML5, Vanilla CSS, and modular ES6+ JavaScript), it delivers a stunning glassmorphic visual aesthetic with dynamic neon gradients on a cosmic dark backdrop.
 
