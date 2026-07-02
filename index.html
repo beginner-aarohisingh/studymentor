@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AetherFlow - Premium Study Planner & Productivity Suite</title>
+  <meta name="description" content="AetherFlow is a highly immersive, beautiful glassmorphic study planner app featuring a To-Do List with Reminders, a Quiz Maker, Flashcards, and a Pomodoro Timer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+  <!-- App Background Glows -->
+  <div class="glow-bg">
+    <div class="glow-sphere glow-sphere-1"></div>
+    <div class="glow-sphere glow-sphere-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <span class="logo-text">AetherFlow</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" id="nav-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#tasks" class="nav-item" id="nav-tasks">
+          <i data-lucide="check-square"></i>
+          <span>Tasks</span>
+        </a>
+        <a href="#pomodoro" class="nav-item" id="nav-pomodoro">
+          <i data-lucide="timer"></i>
+          <span>Pomodoro</span>
+        </a>
+        <a href="#quizzes" class="nav-item" id="nav-quizzes">
+          <i data-lucide="help-circle"></i>
+          <span>Quizzes</span>
+        </a>
+        <a href="#flashcards" class="nav-item" id="nav-flashcards">
+          <i data-lucide="copy"></i>
+          <span>Flashcards</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar">AS</div>
+          <div class="user-info">
+            <span class="user-name">Guest Scholar</span>
+            <span class="user-status">Level 1 Focused</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main View Content Area -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="view-title-container">
+          <h1 class="view-title" id="current-view-title">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="live-clock" id="live-clock">12:00:00 PM</div>
+          <button class="icon-btn theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme">
+            <i data-lucide="moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW PANELS -->
+      <div class="view-panels-container">
+        
+        <!-- DASHBOARD VIEW -->
+        <section id="panel-dashboard" class="view-panel active-panel">
+          <div class="welcome-header">
+            <h2>Welcome back, Scholar! 🚀</h2>
+            <p>Here is your academic overview for today. Stay focused and reach your goals.</p>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon icon-tasks">
+                <i data-lucide="check-square"></i>
+              </div>
+              <div class="stat-details">
+                <span class="stat-value" id="stat-tasks-count">0/0</span>
+                <span class="stat-label">Tasks Finished</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-pomo">
+                <i data-lucide="timer"></i>
+              </div>
+              <div class="stat-details">
+                <span class="stat-value" id="stat-focus-time">0 min</span>
+                <span class="stat-label">Focus Sessions</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-quiz">
+                <i data-lucide="award"></i>
+              </div>
+              <div class="stat-details">
+                <span class="stat-value" id="stat-quiz-score">N/A</span>
+                <span class="stat-label">Avg Quiz Score</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-flash">
+                <i data-lucide="copy"></i>
+              </div>
+              <div class="stat-details">
+                <span class="stat-value" id="stat-cards-count">0</span>
+                <span class="stat-label">Active Flashcards</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Row Layout -->
+          <div class="dashboard-grid">
+            <div class="dashboard-column card glass-card">
+              <div class="card-header">
+                <h3>Today's High Priorities</h3>
+                <a href="#tasks" class="header-link">View All</a>
+              </div>
+              <div class="card-body">
+                <ul class="task-list-minimal" id="dash-high-tasks">
+                  <!-- Injected via JS -->
+                  <li class="empty-state">No high-priority tasks due today!</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dashboard-column card glass-card">
+              <div class="card-header">
+                <h3>Pomodoro Mini-Widget</h3>
+                <a href="#pomodoro" class="header-link">Full Mode</a>
+              </div>
+              <div class="card-body pomo-mini-body">
+                <div class="pomo-mini-timer" id="dash-pomo-timer">25:00</div>
+                <div class="pomo-mini-label" id="dash-pomo-label">Work Session</div>
+                <div class="pomo-mini-controls">
+                  <button class="btn btn-primary btn-sm" id="dash-pomo-toggle">
+                    <i data-lucide="play" class="btn-icon"></i> Start
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TASKS VIEW -->
+        <section id="panel-tasks" class="view-panel">
+          <div class="view-layout-split">
+            <!-- Add Task Form -->
+            <div class="form-container card glass-card">
+              <h3>Create New Task</h3>
+              <form id="task-form" class="standard-form">
+                <div class="form-group">
+                  <label for="task-title">Task Description</label>
+                  <input type="text" id="task-title" required placeholder="e.g., Study Biology Chapter 4">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="task-category">Category</label>
+                    <select id="task-category">
+                      <option value="Study">📚 Study</option>
+                      <option value="Exam">📝 Exam Prep</option>
+                      <option value="Project">💻 Project</option>
+                      <option value="Personal">🌱 Personal</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority">
+                      <option value="Low">Low</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="task-due">Reminder Date & Time</label>
+                  <input type="datetime-local" id="task-due">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i data-lucide="plus" class="btn-icon"></i> Add Task
+                </button>
+              </form>
+            </div>
+
+            <!-- Task Display List -->
+            <div class="list-display-container card glass-card">
+              <div class="list-header">
+                <h3>My Tasks</h3>
+                <div class="filter-controls">
+                  <button class="filter-btn active" data-filter="all">All</button>
+                  <button class="filter-btn" data-filter="active">Active</button>
+                  <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+              </div>
+              <div class="task-list-scroller scrollable">
+                <div id="tasks-list-container" class="tasks-list">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- POMODORO VIEW -->
+        <section id="panel-pomodoro" class="view-panel">
+          <div class="pomodoro-layout card glass-card">
+            <!-- Settings Modal Trigger & Toggle -->
+            <div class="pomo-header">
+              <div class="session-badge" id="pomo-session-type">Work Session</div>
+              <button class="icon-btn" id="pomo-settings-toggle" title="Settings">
+                <i data-lucide="settings"></i>
+              </button>
+            </div>
+
+            <!-- Timer Circle Display -->
+            <div class="timer-display-container">
+              <svg class="progress-ring" width="280" height="280">
+                <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" r="130" cx="140" cy="140" />
+                <circle class="progress-ring-fg" id="pomo-progress-bar" stroke="url(#pomo-gradient)" stroke-dasharray="816.8" stroke-dashoffset="0" stroke-width="8" stroke-linecap="round" fill="transparent" r="130" cx="140" cy="140" />
+                <defs>
+                  <linearGradient id="pomo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6366f1" />
+                    <stop offset="100%" stop-color="#ec4899" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="timer-countdown" id="pomo-countdown">25:00</div>
+            </div>
+
+            <!-- Controls -->
+            <div class="pomo-controls">
+              <button class="btn btn-secondary icon-btn-circle" id="pomo-reset-btn" title="Reset Session">
+                <i data-lucide="rotate-ccw"></i>
+              </button>
+              <button class="btn btn-primary btn-lg btn-circle" id="pomo-toggle-btn" title="Start Session">
+                <i data-lucide="play" id="pomo-play-icon"></i>
+              </button>
+              <button class="btn btn-secondary icon-btn-circle" id="pomo-skip-btn" title="Skip Session">
+                <i data-lucide="skip-forward"></i>
+              </button>
+            </div>
+
+            <!-- Settings Drawer (Collapsible Area Inside View) -->
+            <div class="pomo-settings-drawer collapsed" id="pomo-settings-drawer">
+              <h4>Interval Configurations (minutes)</h4>
+              <div class="settings-grid">
+                <div class="settings-field">
+                  <label for="pomo-work-input">Work</label>
+                  <input type="number" id="pomo-work-input" min="1" max="60" value="25">
+                </div>
+                <div class="settings-field">
+                  <label for="pomo-short-input">Short Break</label>
+                  <input type="number" id="pomo-short-input" min="1" max="30" value="5">
+                </div>
+                <div class="settings-field">
+                  <label for="pomo-long-input">Long Break</label>
+                  <input type="number" id="pomo-long-input" min="1" max="45" value="15">
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm btn-block" id="pomo-save-settings">Save Configurations</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUIZZES VIEW -->
+        <section id="panel-quizzes" class="view-panel">
+          <!-- Quiz Dashboard/List -->
+          <div id="quiz-list-view" class="quiz-subview active-subview">
+            <div class="subview-header">
+              <h3>Available Quizzes</h3>
+              <button class="btn btn-primary" id="btn-open-quiz-maker">
+                <i data-lucide="plus" class="btn-icon"></i> Create Quiz
+              </button>
+            </div>
+            <div class="quizzes-grid" id="quizzes-grid-container">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+          <!-- Quiz Play Screen -->
+          <div id="quiz-play-view" class="quiz-subview card glass-card">
+            <div class="play-header">
+              <span class="quiz-badge" id="quiz-play-category">Topic</span>
+              <h3 id="quiz-play-title">Quiz Title</h3>
+              <div class="quiz-progress-indicator" id="quiz-play-progress">Question 1 of 5</div>
+            </div>
+            
+            <div class="quiz-play-content">
+              <div class="quiz-question-card">
+                <p class="question-text" id="quiz-play-question">What is the capital of France?</p>
+              </div>
+              <div class="quiz-choices-container" id="quiz-play-choices">
+                <!-- Choice buttons injected via JS -->
+              </div>
+            </div>
+
+            <div class="play-footer">
+              <button class="btn btn-secondary" id="quiz-quit-btn">Quit Quiz</button>
+              <button class="btn btn-primary hidden" id="quiz-next-btn">Next Question <i data-lucide="arrow-right" class="btn-icon-right"></i></button>
+            </div>
+          </div>
+
+          <!-- Quiz Results Screen -->
+          <div id="quiz-results-view" class="quiz-subview card glass-card results-container">
+            <div class="results-badge">
+              <i data-lucide="award"></i>
+            </div>
+            <h2>Quiz Completed!</h2>
+            <div class="score-display">
+              <span class="score-pct" id="quiz-results-pct">80%</span>
+              <span class="score-ratio" id="quiz-results-ratio">4/5 Questions Correct</span>
+            </div>
+            <div class="results-feedback" id="quiz-results-feedback">
+              Excellent job! You have a solid grasp of this topic.
+            </div>
+            <div class="results-actions">
+              <button class="btn btn-primary" id="quiz-results-finish-btn">Return to Quizzes</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FLASHCARDS VIEW -->
+        <section id="panel-flashcards" class="view-panel">
+          <!-- Flashcards Subview: Decks List -->
+          <div id="flashcards-list-view" class="flashcards-subview active-subview">
+            <div class="subview-header">
+              <h3>My Subject Decks</h3>
+              <button class="btn btn-primary" id="btn-open-deck-maker">
+                <i data-lucide="plus" class="btn-icon"></i> Create Deck
+              </button>
+            </div>
+            
+            <!-- Create Deck Form Area (Collapsed by Default) -->
+            <div class="card glass-card collapsible-section collapsed mb-4" id="deck-maker-section">
+              <h4>Create New Revision Deck</h4>
+              <form id="deck-form" class="inline-form">
+                <input type="text" id="deck-name-input" required placeholder="Deck Name (e.g., Physics Formulas)">
+                <button type="submit" class="btn btn-primary">Create</button>
+              </form>
+            </div>
+
+            <div class="decks-grid" id="decks-grid-container">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+          <!-- Flashcards Subview: Study Screen -->
+          <div id="flashcards-study-view" class="flashcards-subview">
+            <div class="study-header">
+              <button class="btn btn-link btn-sm" id="btn-study-back">
+                <i data-lucide="chevron-left" class="btn-icon"></i> Back to Decks
+              </button>
+              <h3 id="study-deck-title">Deck Title</h3>
+              <span class="deck-progress" id="study-deck-progress">1 / 10 Cards</span>
+            </div>
+
+            <!-- Flashcard 3D Flipper Container -->
+            <div class="flashcard-flipper-container">
+              <div class="flashcard-card-3d" id="flashcard-element">
+                <!-- Front Side -->
+                <div class="flashcard-side flashcard-front">
+                  <div class="side-badge">FRONT</div>
+                  <div class="flashcard-content-wrapper">
+                    <p class="flashcard-text" id="flashcard-front-text">Question / Term</p>
+                  </div>
+                  <div class="flip-prompt"><i data-lucide="rotate-cw"></i> Click card to flip</div>
+                </div>
+                <!-- Back Side -->
+                <div class="flashcard-side flashcard-back">
+                  <div class="side-badge">BACK</div>
+                  <div class="flashcard-content-wrapper">
+                    <p class="flashcard-text" id="flashcard-back-text">Answer / Definition</p>
+                  </div>
+                  <div class="flip-prompt"><i data-lucide="rotate-cw"></i> Click card to flip</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Study Feedback Controls -->
+            <div class="study-controls">
+              <button class="btn btn-danger" id="study-review-btn">
+                <i data-lucide="x" class="btn-icon"></i> Needs Review
+              </button>
+              <button class="btn btn-success" id="study-mastered-btn">
+                <i data-lucide="check" class="btn-icon"></i> Mastered
+              </button>
+            </div>
+          </div>
+
+          <!-- Flashcards Subview: Card Editor (Decks Management) -->
+          <div id="flashcards-edit-view" class="flashcards-subview">
+            <div class="study-header">
+              <button class="btn btn-link btn-sm" id="btn-edit-back">
+                <i data-lucide="chevron-left" class="btn-icon"></i> Back to Decks
+              </button>
+              <h3 id="edit-deck-title">Manage Deck: Biology</h3>
+            </div>
+
+            <div class="view-layout-split">
+              <!-- Add Card Form -->
+              <div class="form-container card glass-card">
+                <h4>Add Flashcard</h4>
+                <form id="card-form" class="standard-form">
+                  <div class="form-group">
+                    <label for="card-front-input">Term / Question (Front)</label>
+                    <textarea id="card-front-input" required rows="3" placeholder="Enter card question..."></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="card-back-input">Definition / Answer (Back)</label>
+                    <textarea id="card-back-input" required rows="3" placeholder="Enter card answer..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Add Card</button>
+                </form>
+              </div>
+
+              <!-- Cards List -->
+              <div class="list-display-container card glass-card">
+                <h4>Cards in Deck</h4>
+                <div class="task-list-scroller scrollable">
+                  <ul class="cards-edit-list" id="cards-edit-list-container">
+                    <!-- Injected via JS -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- DIALOG MODALS -->
+  <!-- Quiz Maker Dialog Modal -->
+  <dialog id="quiz-maker-dialog" class="glass-dialog">
+    <div class="dialog-header">
+      <h3>Create Dynamic Quiz</h3>
+      <button class="icon-btn close-dialog-btn" id="btn-close-quiz-maker" aria-label="Close dialog">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="quiz-maker-form" class="standard-form">
+      <div class="form-group">
+        <label for="quiz-title-input">Quiz Title</label>
+        <input type="text" id="quiz-title-input" required placeholder="e.g., Chemistry Midterm Prep">
+      </div>
+      <div class="form-group">
+        <label for="quiz-category-input">Category / Topic</label>
+        <input type="text" id="quiz-category-input" required placeholder="e.g., Chemistry">
+      </div>
+      
+      <div class="dialog-section-divider"></div>
+      
+      <div id="questions-inputs-container">
+        <!-- A dynamic list of question forms will be added here -->
+      </div>
+
+      <div class="dialog-actions-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-add-question-form">
+          <i data-lucide="plus" class="btn-icon"></i> Add Question
+        </button>
+        <button type="submit" class="btn btn-primary">Save Quiz</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Alarm Reminder Dialog Modal -->
+  <dialog id="task-reminder-dialog" class="glass-dialog alarm-dialog">
+    <div class="alarm-icon-container">
+      <i data-lucide="alarm-clock" class="pulsing-alarm"></i>
+    </div>
+    <h2 class="alarm-title">Reminder Alert!</h2>
+    <p class="alarm-message" id="alarm-reminder-message">Time to study Math Chapter 2!</p>
+    <div class="alarm-time" id="alarm-reminder-time">12:30 PM</div>
+    <div class="dialog-actions-row centered-actions">
+      <button class="btn btn-primary btn-lg" id="btn-dismiss-reminder">Dismiss Alert</button>
+    </div>
+  </dialog>
+
+  <!-- Core App Scripts -->
+  <script src="js/tasks.js" type="module"></script>
+  <script src="js/pomodoro.js" type="module"></script>
+  <script src="js/quiz.js" type="module"></script>
+  <script src="js/flashcards.js" type="module"></script>
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
